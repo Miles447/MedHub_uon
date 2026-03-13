@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedHub | Medical Learning Portal</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="glass-header">
+    <div class="container header-flex">
+
+        <a href="/" class="logo-link">
+            <h1 class="logo">🩺 MedHub</h1>
+        </a>
+
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li><a href="{% url 'quiz_list' %}">Quizzes</a></li>
+                <li><a href="{% url 'documents' %}">Documents</a></li>
+                <li><a href="{% url 'histology' %}">Histology</a></li>
+                <li>
+                    <button id="dark-mode-toggle" class="mode-btn">
+                        🌙 Mode
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<div id="quiz-timer-container" class="timer-hidden">
+    <div class="timer-card">
+        <span id="timer-label">TIME LEFT</span>
+        <span id="timer-clock">10:00</span>
+    </div>
+</div>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 MedHub | MBChB Study Resource</p>
+    </div>
+</footer>
+
+<script>
+    // --- Dark Mode Logic ---
+    const toggle = document.getElementById('dark-mode-toggle');
+    const body = document.body;
+
+    // Check local storage for preference
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-theme');
+        toggle.innerText = "☀️ Light";
+    }
+
+    toggle.addEventListener('click', () => {
+        body.classList.toggle('dark-theme');
+        const isDark = body.classList.contains('dark-theme');
+        toggle.innerText = isDark ? "☀️ Light" : "🌙 Dark";
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // --- Global Timer Logic ---
+    const quizForm = document.querySelector('.quiz-form');
+    if (quizForm) {
+        const timerContainer = document.getElementById('quiz-timer-container');
+        timerContainer.classList.remove('timer-hidden');
+        
+        let timeLeft = 60; 
+        const timerClock = document.getElementById('timer-clock');
+
+        const countdown = setInterval(() => {
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            timerClock.innerText = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                alert("Time is up! Submitting your answers automatically.");
+                quizForm.submit();
+            }
+            timeLeft--;
+        }, 1000);
+    }
+</script>
+</body>
+</html>

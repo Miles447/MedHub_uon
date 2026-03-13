@@ -1,0 +1,31 @@
+{% extends 'medhub_app/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h2 class="page-title">🔬 Histology Slide Library</h2>
+        <p>High-resolution captures of human tissues for microscopic analysis.</p>
+    </div>
+
+    <div class="histology-grid">
+        {% for slide in slides %}
+        <div class="slide-card">
+            <div class="image-wrapper">
+                <img src="{{ slide.image.url }}" alt="{{ slide.title }}">
+                <div class="slide-overlay">
+                    <span class="magnify-icon">🔍</span>
+                </div>
+            </div>
+            <div class="slide-info">
+                <h3>{{ slide.title }}</h3>
+                <span class="tag">{{ slide.subject }}</span>
+                <p>{{ slide.description|truncatewords:10 }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <p>No slides uploaded yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

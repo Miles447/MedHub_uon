@@ -1,0 +1,16 @@
+{% extends "medhub_app/base.html" %}
+{% load static %}
+
+{% block content %}
+<h2 class="page-title">Videos</h2>
+<div class="cards-grid">
+    <div class="card videos">
+        <img src="{% static '/images/youtube-icon.jpeg' %}" alt="Video">
+        <a href="#">Cardiology Lecture</a>
+    </div>
+    <div class="card videos">
+        <img src="{% static '/images/youtube-icon.jpeg' %}" alt="Video">
+        <a href="#">Anatomy Dissection</a>
+    </div>
+</div>
+{% endblock %}

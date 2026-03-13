@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedHub | Medical Learning</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="glass-header">
+    <div class="container header-flex">
+
+        <a href="/" class="logo-link">
+            <h1 class="logo">🩺 MedHub</h1>
+        </a>
+
+        <nav class="main-nav">
+            <ul class="nav-links">
+                <li><a href="{% url 'quiz_list' %}">Quizzes</a></li>
+                <li><a href="{% url 'documents' %}">Documents</a></li>
+                <li><a href="{% url 'histology' %}">Histology</a></li>
+                <li>
+                    <button id="dark-mode-toggle" class="mode-btn">
+                        🌙 Mode
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h2>Master Human Anatomy & Medicine</h2>
+            <p>Your centralized hub for histology slides, musculoskeletal notes, and medical quizzes.</p>
+            <div class="hero-stats">
+                <span><strong>100+</strong> Slides</span>
+                <span><strong>50+</strong> Quizzes</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+    <h2 class="page-title">Learning Modules</h2>
+    <section class="cards-grid">
+        <a href="{% url 'documents' %}" class="card documents">
+            <div class="card-icon">📄</div>
+            <h3>Notes & PDFs</h3>
+            <p>Access comprehensive MBChB study materials.</p>
+        </a>
+        <a href="{% url 'quiz_list' %}" class="card quizzes">
+            <div class="card-icon">🧠</div>
+            <h3>Active Recall Quizzes</h3>
+            <p>Test your knowledge on anatomy and physiology.</p>
+        </a>
+        <a href="{% url 'histology' %}" class="card histology">
+            <div class="card-icon">🔬</div>
+            <h3>Histology Lab</h3>
+            <p>High-resolution Histology tissue slides.</p>
+        </a>
+        <a href="{% url 'videos' %}" class="card videos">
+            <div class="card-icon">🎥</div>
+            <h3>Video Bank</h3>
+            <p>Curated surgical and anatomical demonstrations.</p>
+        </a>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 MedHub | Designed for Medical Students by Medical Student</p>
+    </div>
+</footer>
+
+</body>
+</html>

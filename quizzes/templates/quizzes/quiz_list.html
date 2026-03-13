@@ -1,0 +1,21 @@
+{% extends 'medhub_app/base.html' %}
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h2 class="page-title">🧠 Medical Quizzes</h2>
+        <p>Active recall for your MBChB exams.</p>
+    </div>
+    <div class="cards-grid">
+        {% for quiz in quizzes %}
+        <div class="card">
+            <a href="{% url 'quiz_detail' quiz.pk %}" class="card-body">
+                <span class="tag">EXAM MODE</span>
+                <h3>{{ quiz.title }}</h3>
+                <p>{{ quiz.description }}</p>
+                <strong style="color: var(--primary);">Take Quiz →</strong>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'medhub_app/base.html' %}
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h2 class="page-title">📄 Study Documents</h2>
+        <div class="search-box">
+            <input type="text" id="docSearch" placeholder="Filter by name (e.g. 'Anatomy', 'Histology')...">
+        </div>
+    </div>
+
+    <div class="doc-list" id="docList">
+        {% for doc in documents %}
+        <div class="doc-item">
+            <div class="file-icon">📕</div>
+            <div class="doc-details">
+                <h4>{{ doc.title }}</h4>
+                <p>{{ doc.subject }} • PDF</p>
+            </div>
+            <div class="doc-actions">
+                <a href="{{ doc.file.url }}" class="view" target="_blank">View</a>
+                <a href="{{ doc.file.url }}" class="download" download>Download</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>No documents uploaded yet.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+document.getElementById("docSearch").addEventListener("keyup", function () {
+    const filter = this.value.toLowerCase();
+    document.querySelectorAll(".doc-item").forEach(item => {
+        const title = item.querySelector("h4").textContent.toLowerCase();
+        item.style.display = title.includes(filter) ? "" : "none";
+    });
+});
+</script>
+{% endblock %}
