@@ -1,36 +1,51 @@
-<!-- quizzes/templates/quizzes/quiz_question.html -->
+{% extends "medhub_app/base.html" %}
 
-<h1>{{ quiz.title }}</h1>
 
-<p>Question {{ qnum }} of {{ total_questions }}</p>
 
-<form method="post">
-    {% csrf_token %}
-    <p>{{ question.text }}</p>
-    
-    <label class="option-label">
-        <input type="radio" name="answer" value="1">{{ question.option_1 }}
-    </label>
-    <label class="option-label">
-        <input type="radio" name="answer" value="2">{{ question.option_2 }}
-    </label>
-    <label class="option-label">
-        <input type="radio" name="answer" value="3">{{ question.option_3 }}
-    </label>
-    <label class="option-label">
-        <input type="radio" name="answer" value="4">{{ question.option_4 }}
-    </label>
-    
-    <button type="submit">Next</button>
-</form>
+{% block content %}
+<div class="container">
+    <h1>{{ quiz.title }}</h1>
 
-<!-- Progress bar -->
-<div class="progress-container">
-    <div class="progress-bar" style="width: {{ qnum|divisibleby:total_questions|floatformat:0 }}%"></div>
+    <p>Question {{ qnum }} of {{ total_questions }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <p>{{ question.text }}</p>
+
+        <label class="option-label">
+            <input type="radio" name="answer" value="1"> {{ question.option_1 }}
+        </label>
+        <label class="option-label">
+            <input type="radio" name="answer" value="2"> {{ question.option_2 }}
+        </label>
+        <label class="option-label">
+            <input type="radio" name="answer" value="3"> {{ question.option_3 }}
+        </label>
+        <label class="option-label">
+            <input type="radio" name="answer" value="4"> {{ question.option_4 }}
+        </label>
+
+        <button type="submit">Next</button>
+    </form>
+
+    <!-- Progress bar -->
+    <div class="progress-container">
+        <div class="progress-bar" style="--progress: {{ progress }}%;"></div>
+    </div>
+
+    <!-- Question navigator -->
+<div class="question-navigator">
+    {% for num in question_numbers %}
+        {% if submitted %}
+            {% if user_answers.num == correct_answers.num %}
+                <a href="{% url 'quiz_detail_page' quiz.pk num %}" class="question-box correct">{{ num }}</a>
+            {% else %}
+                <a href="{% url 'quiz_detail_page' quiz.pk num %}" class="question-box wrong">{{ num }}</a>
+            {% endif %}
+        {% else %}
+            <a href="{% url 'quiz_detail_page' quiz.pk num %}" class="question-box {% if num == qnum %}current{% endif %}">{{ num }}</a>
+        {% endif %}
+    {% endfor %}
 </div>
+{% endblock %}
 
-<!-- Jump to any question -->
-<p>Jump to question:</p>
-{% for i in total_questions|make_list %}
-    <a href="{% url 'quiz_detail_page' quiz.pk i %}">{{ i }}</a>
-{% endfor %}

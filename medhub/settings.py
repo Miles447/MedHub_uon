@@ -43,7 +43,6 @@ INSTALLED_APPS = [
   
     'videos',
     'quizzes',
-    'studyplans',
     'medhub',
     'medhub_app',
 ]

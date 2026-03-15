@@ -1,5 +1,26 @@
-<h1>{{ quiz.title }} - Quiz Completed!</h1>
+{% extends "medhub_app/base.html" %}
 
-<p>Your Score: {{ score }} / {{ total_questions }}</p>
+{% block content %}
 
-<a href="{% url 'quiz_list' %}">Back to all quizzes</a>
+<div class="container">
+
+    <div class="question-block">
+
+        <h1>{{ quiz.title }} Completed</h1>
+
+        <p>
+            You have finished the quiz containing 
+            <strong>{{ total_questions }}</strong> questions.
+        </p>
+
+        <br>
+
+        <a href="{% url 'quiz_list' %}" class="mode-btn">
+            Back to Quizzes
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
